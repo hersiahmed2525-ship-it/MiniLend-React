@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 
 export default function LendCard({ lend, category, onDelete }) {
   const today = new Date().toISOString().slice(0, 10);
+  const millisecondsPerDay = 1000 * 60 * 60 * 24; // 86400000
+  const overdueDays = Math.floor(
+    (new Date(today) - new Date(lend.date)) / millisecondsPerDay,
+  );
 
   const isOverdue = lend.date < today;
 
@@ -24,10 +28,20 @@ export default function LendCard({ lend, category, onDelete }) {
 
           <span
             className={`badge ${
-              isOverdue ? "text-bg-danger" : "text-bg-success"
+              overdueDays > 0
+                ? overdueDays <= 7
+                  ? "text-bg-warning"
+                  : "text-bg-danger"
+                : overdueDays === 0
+                  ? "text-bg-success"
+                  : "text-bg-primary"
             }`}
           >
-            {isOverdue ? "Overdue" : "On Time"}
+            {overdueDays > 0
+              ? `Overdue ${overdueDays}d`
+              : overdueDays === 0
+                ? "Due Today"
+                : `Incoming ${Math.abs(overdueDays)}d`}
           </span>
         </div>
 
