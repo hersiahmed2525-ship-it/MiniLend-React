@@ -7,8 +7,6 @@ export default function LendCard({ lend, category, onDelete }) {
     (new Date(today) - new Date(lend.date)) / millisecondsPerDay,
   );
 
-  const isOverdue = lend.date < today;
-
   return (
     <article className="card h-100 border-0 shadow-sm">
       <div className="card-body d-flex flex-column p-4">
